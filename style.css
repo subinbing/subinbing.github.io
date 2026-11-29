@@ -445,6 +445,20 @@ main {
   line-height: 1.5;
 }
 
+.text-link {
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-color: var(--accent);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 3px;
+  transition: color 0.2s ease;
+}
+
+.text-link:hover,
+.text-link:hover strong {
+  color: var(--accent-strong);
+}
+
 /* ---------- Research ---------- */
 
 .tag-list {
