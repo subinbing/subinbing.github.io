@@ -459,6 +459,47 @@ main {
   color: var(--accent-strong);
 }
 
+/* ---------- News ---------- */
+
+.news-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border-top: 1px solid var(--line);
+}
+
+.news-list li {
+  display: grid;
+  grid-template-columns: 110px minmax(0, 1fr);
+  gap: 28px;
+  align-items: baseline;
+  padding: 18px 6px;
+  border-bottom: 1px solid var(--line);
+  transition: background-color 0.2s ease;
+}
+
+.news-list li:hover {
+  background: var(--surface);
+}
+
+.news-list time {
+  color: var(--text);
+  font-weight: 700;
+  font-size: 15px;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.news-list p {
+  color: var(--text-2);
+  font-size: 16px;
+}
+
+.news-list strong {
+  color: var(--accent-strong);
+  font-weight: 700;
+}
+
 /* ---------- Research ---------- */
 
 .tag-list {
@@ -1188,6 +1229,12 @@ footer a:hover {
 
   .qr-card {
     width: 116px;
+  }
+
+  .news-list li {
+    grid-template-columns: 1fr;
+    gap: 2px;
+    padding: 14px 2px;
   }
 
   .contact-link {
