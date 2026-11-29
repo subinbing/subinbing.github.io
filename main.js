@@ -52,6 +52,30 @@
   window.addEventListener("resize", updateActive);
   updateActive();
 
+  /* ---------- Gallery carousel ---------- */
+  var track = document.getElementById("gallery-track");
+  var galleryNav = document.getElementById("gallery-nav");
+  var prevBtn = document.getElementById("gallery-prev");
+  var nextBtn = document.getElementById("gallery-next");
+  if (track && galleryNav && prevBtn && nextBtn) {
+    var step = function () {
+      var item = track.querySelector(".gallery-item");
+      return item ? item.getBoundingClientRect().width + 18 : track.clientWidth;
+    };
+    var updateGalleryNav = function () {
+      var max = track.scrollWidth - track.clientWidth;
+      galleryNav.hidden = max <= 4; // everything fits: no buttons needed
+      prevBtn.disabled = track.scrollLeft <= 4;
+      nextBtn.disabled = track.scrollLeft >= max - 4;
+    };
+    prevBtn.addEventListener("click", function () { track.scrollBy({ left: -step(), behavior: "smooth" }); });
+    nextBtn.addEventListener("click", function () { track.scrollBy({ left: step(), behavior: "smooth" }); });
+    track.addEventListener("scroll", updateGalleryNav, { passive: true });
+    window.addEventListener("resize", updateGalleryNav);
+    window.addEventListener("load", updateGalleryNav);
+    updateGalleryNav();
+  }
+
   /* ---------- Reveal on scroll ---------- */
   var items = document.querySelectorAll(".reveal");
   var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;

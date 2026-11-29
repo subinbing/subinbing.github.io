@@ -730,17 +730,55 @@ main {
   transform: translateY(-1px);
 }
 
-/* ---------- Gallery ---------- */
+/* ---------- Gallery (horizontal carousel, newest on the left) ---------- */
+
+.section-title-row {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.gallery-nav {
+  display: flex;
+  gap: 8px;
+}
+
+.gallery-nav[hidden] {
+  display: none;
+}
+
+.icon-button:disabled {
+  opacity: 0.35;
+  cursor: default;
+  pointer-events: none;
+}
 
 .gallery {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  display: flex;
   gap: 18px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-behavior: smooth;
+  overscroll-behavior-x: contain;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+  /* room for the cards' shadow and hover lift inside the scroll area */
+  padding: 8px 4px 44px;
+  margin: -8px -4px -44px;
+  scroll-padding-inline: 4px;
+}
+
+.gallery::-webkit-scrollbar {
+  display: none;
 }
 
 .gallery-item {
+  flex: 0 0 calc((100% - 18px) / 2);
+  min-width: 0;
   margin: 0;
   overflow: hidden;
+  scroll-snap-align: start;
 }
 
 .gallery-item:hover {
@@ -781,22 +819,6 @@ main {
   color: var(--text-2);
   font-weight: 600;
   font-size: 13.5px;
-}
-
-/* A single photo is shown wide, with its caption beside it */
-.gallery-item:only-child {
-  grid-column: 1 / -1;
-  display: grid;
-  grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
-  align-items: center;
-}
-
-.gallery-item:only-child img {
-  aspect-ratio: auto;
-}
-
-.gallery-item:only-child figcaption {
-  padding: 28px 32px;
 }
 
 /* ---------- Projects (timeline) ---------- */
@@ -1119,15 +1141,6 @@ footer a:hover {
     gap: 20px;
   }
 
-  .gallery,
-  .gallery-item:only-child {
-    grid-template-columns: 1fr;
-  }
-
-  .gallery-item:only-child figcaption {
-    padding: 22px 24px 24px;
-  }
-
   .timeline-item {
     grid-template-columns: 1fr;
     gap: 8px;
@@ -1229,6 +1242,10 @@ footer a:hover {
 
   .qr-card {
     width: 116px;
+  }
+
+  .gallery-item {
+    flex-basis: 86%;
   }
 
   .news-list li {
