@@ -689,6 +689,75 @@ main {
   transform: translateY(-1px);
 }
 
+/* ---------- Gallery ---------- */
+
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.gallery-item {
+  margin: 0;
+  overflow: hidden;
+}
+
+.gallery-item:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-lg);
+}
+
+.gallery-item img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+}
+
+.gallery-item figcaption {
+  padding: 22px 24px 24px;
+}
+
+.gallery-item .venue-badge {
+  display: inline-block;
+  margin-bottom: 12px;
+}
+
+.gallery-item h3 {
+  font-size: 20px;
+  letter-spacing: -0.02em;
+  margin-bottom: 8px;
+}
+
+.gallery-item p {
+  color: var(--muted);
+  font-size: 15px;
+}
+
+.gallery-item .gallery-meta {
+  margin-top: 12px;
+  color: var(--text-2);
+  font-weight: 600;
+  font-size: 13.5px;
+}
+
+/* A single photo is shown wide, with its caption beside it */
+.gallery-item:only-child {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+  align-items: center;
+}
+
+.gallery-item:only-child img {
+  aspect-ratio: auto;
+}
+
+.gallery-item:only-child figcaption {
+  padding: 28px 32px;
+}
+
 /* ---------- Projects (timeline) ---------- */
 
 .timeline {
@@ -1007,6 +1076,15 @@ footer a:hover {
   .publication-item {
     grid-template-columns: 1fr;
     gap: 20px;
+  }
+
+  .gallery,
+  .gallery-item:only-child {
+    grid-template-columns: 1fr;
+  }
+
+  .gallery-item:only-child figcaption {
+    padding: 22px 24px 24px;
   }
 
   .timeline-item {
