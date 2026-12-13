@@ -1363,3 +1363,32 @@ main{counter-reset:section}
 .project-icon svg{width:30px;height:30px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
 .project-icon .hot{fill:var(--heat-b);stroke:none}
 @media (max-width:600px){#projects .timeline-card{column-gap:12px}.project-icon{width:40px;height:40px;border-radius:11px}.project-icon svg{width:24px;height:24px}}
+
+/* ===== Research interests: visual cards ===== */
+.interest-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.interest-card{padding:18px 18px 24px}
+.interest-card h3,.interest-card ul{padding:0 8px}
+.iv{position:relative;display:flex;align-items:center;justify-content:center;gap:22px;height:140px;margin-bottom:20px;border-radius:12px;overflow:hidden;background-color:#0c0a12;background-image:radial-gradient(rgba(242,238,246,.13) 1px,transparent 1.5px);background-size:16px 16px}
+.iv-wave{display:flex;align-items:center;gap:4px;height:64px}
+.iv-wave i{width:4px;height:100%;border-radius:2px;background:linear-gradient(#f6c445,#f1642e,#b5367a);transform:scaleY(.3);animation:iv-wave 1.2s ease-in-out infinite alternate}
+.iv-wave i:nth-child(2n){animation-duration:.9s;animation-delay:-.4s}
+.iv-wave i:nth-child(3n){animation-duration:1.5s;animation-delay:-.7s}
+.iv-wave i:nth-child(5n){animation-duration:.75s;animation-delay:-.2s}
+.iv-arrow{position:relative;width:34px;height:1.5px;background:rgba(242,238,246,.45)}
+.iv-arrow::after{content:"";position:absolute;right:-1px;top:-3.5px;border-left:7px solid rgba(242,238,246,.6);border-top:4px solid transparent;border-bottom:4px solid transparent}
+.iv-frame{position:relative;width:112px;height:82px;border:1.5px solid rgba(242,238,246,.35);border-radius:8px;overflow:hidden;background:linear-gradient(135deg,rgba(242,238,246,.08),rgba(242,238,246,.02))}
+.iv-src,.iv-ring{position:absolute;left:62%;top:42%;width:16px;height:16px;margin:-8px 0 0 -8px;border-radius:50%}
+.iv-src{background:radial-gradient(closest-side,#f6c445,#f1642e 55%,#b5367a)}
+.iv-ring{border:1.5px solid #f1642e;animation:iv-ring 2s ease-out infinite}
+.iv-ring.r2{animation-delay:1s}
+.iv-ag{gap:0;padding-bottom:22px}
+.iv-node{padding:6px 12px;border:1.5px solid rgba(242,238,246,.3);border-radius:999px;color:rgba(242,238,246,.55);font-family:var(--font-mono);font-size:11.5px;letter-spacing:.03em;animation:iv-node 4.5s linear infinite}
+.iv-node.n2{animation-delay:1.5s}
+.iv-node.n3{animation-delay:3s}
+.iv-link{width:26px;height:1.5px;background:rgba(242,238,246,.35)}
+.iv-loop{position:absolute;left:24%;right:24%;bottom:26px;height:24px;border:1.5px dashed rgba(242,238,246,.3);border-top:0;border-radius:0 0 40px 40px}
+@keyframes iv-wave{from{transform:scaleY(.2)}to{transform:scaleY(1)}}
+@keyframes iv-ring{from{transform:scale(1);opacity:.9}to{transform:scale(4);opacity:0}}
+@keyframes iv-node{0%,30%{color:#fff;border-color:#f6c445;box-shadow:0 0 0 3px rgba(246,196,69,.18)}34%,100%{color:rgba(242,238,246,.55);border-color:rgba(242,238,246,.3);box-shadow:none}}
+@media (max-width:760px){.interest-grid{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){.iv-wave i,.iv-ring,.iv-node{animation:none}.iv-wave i:nth-child(2n){transform:scaleY(.7)}.iv-wave i:nth-child(3n){transform:scaleY(1)}}
