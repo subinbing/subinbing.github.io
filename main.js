@@ -231,3 +231,76 @@
   resize();
   start();
 })();
+
+(function () {
+  var cards = document.querySelectorAll(".publication-item");
+  if (!cards.length) return;
+
+  /* ---------- Method demo overlay on the GAR-SSL figure ---------- */
+  var fig = cards[0].querySelector(".pub-figure");
+  if (fig && !fig.querySelector(".ssl-demo")) {
+    fig.insertAdjacentHTML("beforeend",
+      '<span class="ssl-hint" aria-hidden="true">hover \u00b7 how it works</span>' +
+      '<div class="ssl-demo" aria-hidden="true"><div class="ssl-scene">' +
+      '<i class="ssl-heat"></i><i class="ssl-box b1"></i><i class="ssl-box b2"></i><i class="ssl-box b3"></i>' +
+      '</div><ol class="ssl-steps"><li>Generate</li><li>Analyze</li><li>Refine</li></ol></div>');
+  }
+
+  /* ---------- BibTeX copy buttons ---------- */
+  function copyText(text) {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      return navigator.clipboard.writeText(text);
+    }
+    return new Promise(function (resolve) {
+      var ta = document.createElement("textarea");
+      ta.value = text;
+      ta.setAttribute("readonly", "");
+      ta.style.position = "fixed";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand("copy"); } catch (e) {}
+      document.body.removeChild(ta);
+      resolve();
+    });
+  }
+
+  Array.prototype.forEach.call(cards, function (card) {
+    var titleEl = card.querySelector(".pub-title");
+    var authorsEl = card.querySelector(".pub-authors");
+    var venueEl = card.querySelector(".venue-badge");
+    var typeEl = card.querySelector(".pub-type");
+    var links = card.querySelector(".pub-links");
+    if (!titleEl || !authorsEl || !venueEl || !links) return;
+
+    var title = titleEl.textContent.trim();
+    var authors = authorsEl.textContent.split(",").map(function (s) { return s.trim(); }).filter(Boolean);
+    var venue = venueEl.textContent.trim();
+    var year = (venue.match(/\d{4}/) || [""])[0];
+    var name = venue.replace(/\s*\d{4}/, "");
+    var conf = typeEl ? /conference/i.test(typeEl.textContent) : false;
+    var key = authors[0].split(" ").pop().toLowerCase() + year + title.split(/[^A-Za-z]+/)[0].toLowerCase();
+    var bib = "@" + (conf ? "inproceedings" : "article") + "{" + key + ",\n" +
+      "  title={" + title + "},\n" +
+      "  author={" + authors.join(" and ") + "},\n" +
+      "  " + (conf ? "booktitle" : "journal") + "={" + name + "},\n" +
+      "  year={" + year + "}\n}";
+
+    var btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "pub-link pub-cite";
+    btn.textContent = "BibTeX";
+    btn.setAttribute("aria-label", "Copy BibTeX citation");
+    btn.addEventListener("click", function () {
+      copyText(bib).then(function () {
+        btn.textContent = "Copied \u2713";
+        btn.classList.add("copied");
+        setTimeout(function () {
+          btn.textContent = "BibTeX";
+          btn.classList.remove("copied");
+        }, 1600);
+      });
+    });
+    links.appendChild(btn);
+  });
+})();
