@@ -1351,7 +1351,15 @@ main{counter-reset:section}
 @keyframes pds-t3{0%,73%{opacity:0}82%,100%{opacity:.35}}
 @media (prefers-reduced-motion:reduce){.pub-figure.is-playing .pds-box,.pub-figure.is-playing .pds-vec,.pub-figure.is-playing .pds-tile{opacity:1}.pub-figure.is-playing .pds-tile.t1{border-color:#f6c445}}
 
-/* ===== Projects: organization tags + role label ===== */
+/* ===== Projects: organization tags ===== */
 .project-meta{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px}
 .project-org{padding:3px 10px;border-radius:999px;background:var(--accent-soft);color:var(--accent-strong);font-size:12.5px;font-weight:600;line-height:1.5}
-.project-role{margin-left:4px;color:var(--muted);font-family:var(--font-mono);font-size:12px;font-weight:500;letter-spacing:.02em}
+
+/* ===== Projects: topic icons ===== */
+#projects .timeline-card{display:grid;grid-template-columns:auto 1fr;column-gap:18px;align-items:start}
+#projects .timeline-card>*{grid-column:2}
+#projects .timeline-card>.project-icon{grid-column:1;grid-row:1 / span 3}
+.project-icon{display:grid;place-items:center;width:52px;height:52px;border-radius:14px;background:var(--accent-soft);color:var(--accent)}
+.project-icon svg{width:30px;height:30px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.project-icon .hot{fill:var(--heat-b);stroke:none}
+@media (max-width:600px){#projects .timeline-card{column-gap:12px}.project-icon{width:40px;height:40px;border-radius:11px}.project-icon svg{width:24px;height:24px}}
