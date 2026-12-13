@@ -24,6 +24,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="style.css" />
 
   <!-- Google tag (gtag.js) -->
@@ -42,7 +43,7 @@
 
   <header class="site-header">
     <nav class="nav" aria-label="Main">
-      <a href="#top" class="logo">Subin Park</a>
+      <a href="#top" class="logo"><span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span>Subin Park</a>
 
       <div class="nav-links" id="nav-links">
         <a href="#about">About</a>
@@ -65,6 +66,7 @@
         </button>
       </div>
     </nav>
+    <div class="scroll-progress" id="scroll-progress"></div>
   </header>
 
   <main id="main">
@@ -72,8 +74,9 @@
 
     <!-- ===== About / Hero ===== -->
     <section class="hero" id="about">
+      <canvas class="hero-field" id="hero-field" aria-hidden="true"></canvas>
       <div class="hero-text">
-        <h1>Subin Park</h1>
+        <h1>Subin <em>Park</em></h1>
 
         <p class="intro">
           Hello! I am currently a <strong>Ph.D. student</strong> in the
