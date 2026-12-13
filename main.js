@@ -247,7 +247,7 @@
   }
 
   /* Play on mouse hover; on touch screens, tap to play and tap again to stop. */
-  if (fig) {
+  function bindDemo(fig) {
     var hint = fig.querySelector(".ssl-hint");
     if (hint && window.matchMedia && window.matchMedia("(hover: none)").matches) {
       hint.textContent = "tap \u00b7 how it works";
@@ -267,6 +267,22 @@
       if (lastPointer !== "mouse") fig.classList.toggle("is-playing");
     });
   }
+  if (fig) bindDemo(fig);
+
+  /* ---------- Method demo overlay on the PestDetectSim figure ---------- */
+  Array.prototype.forEach.call(cards, function (card) {
+    var t = card.querySelector(".pub-title");
+    var f = card.querySelector(".pub-figure");
+    if (!t || !f || !/PestDetectSim/.test(t.textContent) || f.querySelector(".ssl-demo")) return;
+    f.insertAdjacentHTML("beforeend",
+      '<span class="ssl-hint" aria-hidden="true">hover \u00b7 how it works</span>' +
+      '<div class="ssl-demo" aria-hidden="true"><div class="ssl-scene">' +
+      '<i class="pds-img"></i><i class="pds-bug"></i><i class="pds-box"></i>' +
+      '<span class="pds-vec"><b></b><b></b><b></b><b></b><b></b></span>' +
+      '<i class="pds-tile t1"></i><i class="pds-tile t2"></i><i class="pds-tile t3"></i>' +
+      '</div><ol class="ssl-steps"><li>Detect</li><li>Embed</li><li>Retrieve</li></ol></div>');
+    bindDemo(f);
+  });
 
   /* ---------- BibTeX copy buttons ---------- */
   function copyText(text) {
