@@ -93,3 +93,141 @@
     items.forEach(function (el) { io.observe(el); });
   }
 })();
+
+(function () {
+  var root = document.documentElement;
+
+  /* ---------- Scroll progress bar ---------- */
+  var bar = document.getElementById("scroll-progress");
+  if (bar) {
+    var ticking = false;
+    var updateBar = function () {
+      ticking = false;
+      var max = root.scrollHeight - window.innerHeight;
+      var p = max > 0 ? Math.min(1, Math.max(0, window.scrollY / max)) : 0;
+      bar.style.transform = "scaleX(" + p + ")";
+    };
+    window.addEventListener("scroll", function () {
+      if (!ticking) { ticking = true; requestAnimationFrame(updateBar); }
+    }, { passive: true });
+    window.addEventListener("resize", updateBar);
+    updateBar();
+  }
+
+  /* ---------- Hero field: dot grid with a heat source that follows the cursor ---------- */
+  var canvas = document.getElementById("hero-field");
+  if (!canvas || !canvas.getContext) return;
+  var ctx = canvas.getContext("2d");
+  var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var GAP = 26;
+  var SIGMA = 120;
+  var STOPS = [[59, 28, 110], [181, 54, 122], [241, 100, 46], [246, 196, 69]];
+  var w = 0, h = 0;
+  var dot = "rgba(24,21,31,0.16)";
+  var src = null;
+  var target = null;
+  var visible = true;
+  var running = false;
+
+  function readTheme() {
+    var c = getComputedStyle(root).getPropertyValue("--dot").trim();
+    if (c) dot = c;
+  }
+
+  function resize() {
+    var dpr = Math.min(window.devicePixelRatio || 1, 2);
+    var r = canvas.getBoundingClientRect();
+    w = r.width;
+    h = r.height;
+    canvas.width = Math.round(w * dpr);
+    canvas.height = Math.round(h * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  }
+
+  function heat(t) {
+    var p = t * (STOPS.length - 1);
+    var i = Math.min(STOPS.length - 2, Math.floor(p));
+    var f = p - i;
+    var a = STOPS[i], b = STOPS[i + 1];
+    return "rgb(" + Math.round(a[0] + (b[0] - a[0]) * f) + "," +
+      Math.round(a[1] + (b[1] - a[1]) * f) + "," +
+      Math.round(a[2] + (b[2] - a[2]) * f) + ")";
+  }
+
+  function draw(time) {
+    var goalX = target ? target.x : w * (0.66 + 0.12 * Math.cos(time * 0.0004));
+    var goalY = target ? target.y : h * (0.48 + 0.16 * Math.sin(time * 0.0006));
+    if (!src) src = { x: goalX, y: goalY };
+    src.x += (goalX - src.x) * 0.08;
+    src.y += (goalY - src.y) * 0.08;
+
+    ctx.clearRect(0, 0, w, h);
+    var offX = (w % GAP) / 2;
+    var offY = GAP / 2;
+    var hot = [];
+    var x, y, dx, dy, val;
+
+    ctx.fillStyle = dot;
+    ctx.beginPath();
+    for (y = offY; y < h; y += GAP) {
+      for (x = offX; x < w; x += GAP) {
+        dx = x - src.x;
+        dy = y - src.y;
+        val = Math.exp(-(dx * dx + dy * dy) / (2 * SIGMA * SIGMA));
+        if (val > 0.04) {
+          hot.push(x, y, val);
+        } else {
+          ctx.moveTo(x + 1, y);
+          ctx.arc(x, y, 1, 0, 6.2832);
+        }
+      }
+    }
+    ctx.fill();
+
+    for (var i = 0; i < hot.length; i += 3) {
+      val = hot[i + 2];
+      ctx.globalAlpha = 0.3 + 0.7 * val;
+      ctx.fillStyle = heat(val);
+      ctx.beginPath();
+      ctx.arc(hot[i], hot[i + 1], 1 + 2.6 * val, 0, 6.2832);
+      ctx.fill();
+    }
+    ctx.globalAlpha = 1;
+  }
+
+  function loop(time) {
+    if (!visible) { running = false; return; }
+    draw(time);
+    requestAnimationFrame(loop);
+  }
+
+  function start() {
+    if (reduce) { draw(0); return; }
+    if (!running) { running = true; requestAnimationFrame(loop); }
+  }
+
+  window.addEventListener("pointermove", function (e) {
+    if (e.pointerType === "touch") return;
+    var r = canvas.getBoundingClientRect();
+    var py = e.clientY - r.top;
+    target = (py >= 0 && py <= r.height) ? { x: e.clientX - r.left, y: py } : null;
+  }, { passive: true });
+
+  window.addEventListener("resize", function () { resize(); if (reduce) draw(0); });
+
+  if ("MutationObserver" in window) {
+    new MutationObserver(function () { readTheme(); if (reduce) draw(0); })
+      .observe(root, { attributes: true, attributeFilter: ["data-theme"] });
+  }
+
+  if ("IntersectionObserver" in window) {
+    new IntersectionObserver(function (entries) {
+      visible = entries[0].isIntersecting;
+      if (visible) start();
+    }).observe(canvas);
+  }
+
+  readTheme();
+  resize();
+  start();
+})();
