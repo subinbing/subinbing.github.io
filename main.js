@@ -246,6 +246,28 @@
       '</div><ol class="ssl-steps"><li>Generate</li><li>Analyze</li><li>Refine</li></ol></div>');
   }
 
+  /* Play on mouse hover; on touch screens, tap to play and tap again to stop. */
+  if (fig) {
+    var hint = fig.querySelector(".ssl-hint");
+    if (hint && window.matchMedia && window.matchMedia("(hover: none)").matches) {
+      hint.textContent = "tap \u00b7 how it works";
+    }
+    var lastPointer = "mouse";
+    fig.addEventListener("pointerenter", function (e) {
+      lastPointer = e.pointerType || "mouse";
+      if (lastPointer === "mouse") fig.classList.add("is-playing");
+    });
+    fig.addEventListener("pointerleave", function (e) {
+      if ((e.pointerType || "mouse") === "mouse") fig.classList.remove("is-playing");
+    });
+    fig.addEventListener("pointerdown", function (e) {
+      lastPointer = e.pointerType || "mouse";
+    });
+    fig.addEventListener("click", function () {
+      if (lastPointer !== "mouse") fig.classList.toggle("is-playing");
+    });
+  }
+
   /* ---------- BibTeX copy buttons ---------- */
   function copyText(text) {
     if (navigator.clipboard && navigator.clipboard.writeText) {
